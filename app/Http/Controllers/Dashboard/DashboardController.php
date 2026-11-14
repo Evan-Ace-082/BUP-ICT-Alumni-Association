@@ -16,6 +16,12 @@ class DashboardController extends Controller
     public function index()
     {
         $user = auth()->user();
+
+        // Dedicated minimal flow for current students
+        if ($user && $user->isStudent() && ! $user->isAlumni()) {
+            return redirect()->route('dashboard.mentorship.index');
+        }
+
         $alumni = $user?->alumni;
 
         if ($alumni) {
@@ -28,6 +34,11 @@ class DashboardController extends Controller
     public function batch(Request $request)
     {
         $user = auth()->user();
+
+        if ($user && $user->isStudent() && ! $user->isAlumni()) {
+            abort(403, 'Batch directory is an alumni feature.');
+        }
+
         $alumniProfile = $user->alumni;
         $batch = $alumniProfile?->batch ?? $user->assignedBatch;
 

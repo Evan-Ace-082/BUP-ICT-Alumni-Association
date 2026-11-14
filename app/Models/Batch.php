@@ -14,7 +14,9 @@ class Batch extends Model
         'batch_name',
         'batch_code',
         'session',
+        'admission_year',
         'graduation_year',
+        'duration_exception_reason',
         'description',
         'status',
     ];
@@ -22,6 +24,7 @@ class Batch extends Model
     protected function casts(): array
     {
         return [
+            'admission_year' => 'integer',
             'graduation_year' => 'integer',
         ];
     }
@@ -106,6 +109,48 @@ class Batch extends Model
     public function getDisplayNameAttribute(): string
     {
         return $this->ict_name;
+    }
+
+    /**
+     * Total academic duration in calendar years (e.g. 2015 to 2018 is 4 years).
+     */
+    public function getAcademicDurationAttribute(): ?int
+    {
+        if ($this->admission_year && $this->graduation_year) {
+            return ($this->graduation_year - $this->admission_year) + 1;
+        }
+
+        return null;
+    }
+
+    /**
+     * Readable academic duration label (e.g. "4 Years", "5 Years").
+     */
+    public function getAcademicDurationLabelAttribute(): string
+    {
+        $duration = $this->academic_duration;
+
+        return $duration ? "{$duration} Years" : '—';
+    }
+
+    /**
+     * Standard BSc ICE program duration is 4 years (Graduation Year = Admission Year + 3).
+     */
+    public function isStandardDuration(): bool
+    {
+        return $this->admission_year
+            && $this->graduation_year
+            && ($this->graduation_year === $this->admission_year + 3);
+    }
+
+    /**
+     * Checks if this batch has an exceptional duration differing from standard 4 years.
+     */
+    public function hasDurationException(): bool
+    {
+        return $this->admission_year
+            && $this->graduation_year
+            && ! $this->isStandardDuration();
     }
 
     public function resolveRouteBinding($value, $field = null)

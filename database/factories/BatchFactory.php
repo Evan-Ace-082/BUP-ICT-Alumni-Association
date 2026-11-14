@@ -17,13 +17,15 @@ class BatchFactory extends Factory
         // that persisted state across the whole test run.
         $number = $this->faker->unique()->numberBetween(1, 9000);
         $code = str_pad((string) $number, 2, '0', STR_PAD_LEFT);
-        $startYear = 2010 + $number;
+        $startYear = 2010 + ($number % 30);
 
         return [
             'batch_name' => "Batch {$code}",
             'batch_code' => "B{$code}",
             'session' => $startYear.'-'.($startYear + 1),
-            'graduation_year' => $startYear + 4,
+            'admission_year' => $startYear,
+            'graduation_year' => $startYear + 3,
+            'duration_exception_reason' => null,
             'description' => null,
             'status' => 'active',
         ];

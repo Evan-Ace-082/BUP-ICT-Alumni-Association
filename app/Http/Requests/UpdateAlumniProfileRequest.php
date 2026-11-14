@@ -24,6 +24,13 @@ class UpdateAlumniProfileRequest extends FormRequest
     {
         $userId = $this->user()->id;
 
+        if ($this->user()->isStudent() && ! $this->user()->isAlumni()) {
+            return [
+                'phone' => ['nullable', 'string', 'max:30', Rule::unique('users', 'phone')->ignore($userId)],
+                'photo' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:2048'],
+            ];
+        }
+
         return [
             'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($userId)],
             'phone' => ['nullable', 'string', 'max:30', Rule::unique('users', 'phone')->ignore($userId)],

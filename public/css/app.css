@@ -2662,3 +2662,790 @@ nav[role="navigation"] svg,
 [data-theme="light"] .site-footer hr {
   border-color: #d8c7ad !important;
 }
+
+/* ==========================================================================
+   Become a Mentor Form — Accessible Theming (Dark & Light Mode)
+   ========================================================================== */
+
+/* Page Title & Subtitle */
+.mentor-form-title {
+  color: #FFFFFF !important;
+}
+.mentor-form-subtitle {
+  color: #CBD5E1 !important;
+}
+
+/* Form Sections / Grouping Containers */
+.mentor-form-section {
+  background: #152238;
+  border: 1px solid #405575 !important;
+  border-radius: 12px;
+  transition: border-color 0.2s ease;
+}
+
+/* Section Headings */
+.mentor-section-heading {
+  color: #FFFFFF !important;
+  font-weight: 600;
+}
+
+.mentor-step-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  background-color: #D6A04B !important;
+  color: #0F172A !important;
+}
+
+/* Official Readonly Identity Information */
+.mentor-readonly-lbl {
+  color: #94A3B8;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.mentor-readonly-val {
+  color: #F8FAFC;
+  font-weight: 600;
+}
+
+/* Form Labels & Helpers */
+#mentorRegistrationForm .form-label {
+  color: #F1F5F9 !important;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+#mentorRegistrationForm .form-text {
+  color: #CBD5E1 !important;
+  font-size: 0.775rem;
+}
+
+#mentorRegistrationForm .text-danger {
+  color: #F87171 !important;
+  font-weight: 600;
+}
+
+/* Inputs, Textareas, and Selects — Dark Mode */
+#mentorRegistrationForm .form-control,
+#mentorRegistrationForm .form-select {
+  background-color: #0D1729 !important;
+  color: #F8FAFC !important;
+  border: 1px solid #405575 !important;
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+#mentorRegistrationForm .form-control::placeholder {
+  color: #94A3B8 !important;
+  opacity: 1;
+}
+
+#mentorRegistrationForm .form-control:focus,
+#mentorRegistrationForm .form-select:focus {
+  background-color: #111e33 !important;
+  color: #FFFFFF !important;
+  border-color: #D6A04B !important;
+  box-shadow: 0 0 0 0.2rem rgba(214, 160, 75, 0.25) !important;
+}
+
+#mentorRegistrationForm .form-select option {
+  background-color: #142744 !important;
+  color: #F8FAFC !important;
+}
+
+/* Mentorship Category Cards — Dark Mode */
+.mentor-category-card {
+  background-color: #1D2D49;
+  border: 1px solid #405575;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+.mentor-category-card:hover {
+  background-color: #233658;
+  border-color: #5c7499;
+  transform: translateY(-1px);
+}
+
+.mentor-category-card.selected,
+.mentor-category-card:has(.mentor-category-checkbox:checked) {
+  background-color: #253D60 !important;
+  border-color: #D6A04B !important;
+  box-shadow: 0 0 0 1px #D6A04B, 0 4px 12px rgba(214, 160, 75, 0.18);
+}
+
+.mentor-category-title {
+  color: #FFFFFF !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.mentor-category-desc {
+  color: #CBD5E1 !important;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.mentor-category-checkbox {
+  width: 1.15em;
+  height: 1.15em;
+  background-color: #0D1729;
+  border: 1.5px solid #405575;
+  accent-color: #D6A04B;
+  cursor: pointer;
+}
+
+.mentor-category-checkbox:checked {
+  background-color: #D6A04B !important;
+  border-color: #D6A04B !important;
+}
+
+.mentor-category-checkbox:focus {
+  border-color: #D6A04B;
+  box-shadow: 0 0 0 0.2rem rgba(214, 160, 75, 0.25);
+}
+
+/* ==========================================================================
+   Light Mode Overrides
+   ========================================================================== */
+[data-theme="light"] .mentor-form-title,
+[data-bs-theme="light"] .mentor-form-title {
+  color: #0F172A !important;
+}
+
+[data-theme="light"] .mentor-form-subtitle,
+[data-bs-theme="light"] .mentor-form-subtitle {
+  color: #475569 !important;
+}
+
+[data-theme="light"] .mentor-form-section,
+[data-bs-theme="light"] .mentor-form-section {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0 !important;
+}
+
+[data-theme="light"] .mentor-section-heading,
+[data-bs-theme="light"] .mentor-section-heading {
+  color: #0F172A !important;
+}
+
+[data-theme="light"] .mentor-step-badge,
+[data-bs-theme="light"] .mentor-step-badge {
+  background-color: #C68A3A !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="light"] .mentor-readonly-lbl,
+[data-bs-theme="light"] .mentor-readonly-lbl {
+  color: #64748B;
+}
+
+[data-theme="light"] .mentor-readonly-val,
+[data-bs-theme="light"] .mentor-readonly-val {
+  color: #0F172A;
+}
+
+[data-theme="light"] #mentorRegistrationForm .form-label,
+[data-bs-theme="light"] #mentorRegistrationForm .form-label {
+  color: #1E293B !important;
+}
+
+[data-theme="light"] #mentorRegistrationForm .form-text,
+[data-bs-theme="light"] #mentorRegistrationForm .form-text {
+  color: #64748B !important;
+}
+
+[data-theme="light"] #mentorRegistrationForm .text-danger,
+[data-bs-theme="light"] #mentorRegistrationForm .text-danger {
+  color: #DC2626 !important;
+}
+
+[data-theme="light"] #mentorRegistrationForm .form-control,
+[data-theme="light"] #mentorRegistrationForm .form-select,
+[data-bs-theme="light"] #mentorRegistrationForm .form-control,
+[data-bs-theme="light"] #mentorRegistrationForm .form-select {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  border: 1px solid #CBD5E1 !important;
+}
+
+[data-theme="light"] #mentorRegistrationForm .form-control::placeholder,
+[data-bs-theme="light"] #mentorRegistrationForm .form-control::placeholder {
+  color: #94A3B8 !important;
+}
+
+[data-theme="light"] #mentorRegistrationForm .form-control:focus,
+[data-theme="light"] #mentorRegistrationForm .form-select:focus,
+[data-bs-theme="light"] #mentorRegistrationForm .form-control:focus,
+[data-bs-theme="light"] #mentorRegistrationForm .form-select:focus {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  border-color: #C68A3A !important;
+  box-shadow: 0 0 0 0.2rem rgba(198, 138, 58, 0.2) !important;
+}
+
+[data-theme="light"] #mentorRegistrationForm .form-select option,
+[data-bs-theme="light"] #mentorRegistrationForm .form-select option {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+}
+
+/* Category Cards — Light Mode */
+[data-theme="light"] .mentor-category-card,
+[data-bs-theme="light"] .mentor-category-card {
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+}
+
+[data-theme="light"] .mentor-category-card:hover,
+[data-bs-theme="light"] .mentor-category-card:hover {
+  background-color: #F8FAFC;
+  border-color: #94A3B8;
+}
+
+[data-theme="light"] .mentor-category-card.selected,
+[data-theme="light"] .mentor-category-card:has(.mentor-category-checkbox:checked),
+[data-bs-theme="light"] .mentor-category-card.selected,
+[data-bs-theme="light"] .mentor-category-card:has(.mentor-category-checkbox:checked) {
+  background-color: #FDF8F0 !important;
+  border-color: #C68A3A !important;
+  box-shadow: 0 0 0 1px #C68A3A, 0 4px 12px rgba(198, 138, 58, 0.12);
+}
+
+[data-theme="light"] .mentor-category-title,
+[data-bs-theme="light"] .mentor-category-title {
+  color: #0F172A !important;
+}
+
+[data-theme="light"] .mentor-category-desc,
+[data-bs-theme="light"] .mentor-category-desc {
+  color: #475569 !important;
+}
+
+[data-theme="light"] .mentor-category-checkbox,
+[data-bs-theme="light"] .mentor-category-checkbox {
+  background-color: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  accent-color: #C68A3A;
+}
+
+[data-theme="light"] .mentor-category-checkbox:checked,
+[data-bs-theme="light"] .mentor-category-checkbox:checked {
+  background-color: #C68A3A !important;
+  border-color: #C68A3A !important;
+}
+
+/* ==========================================================================
+   Find a Mentor Directory — Dark Mode Accessibility & Readability
+   ========================================================================== */
+
+/* Page Header */
+.mentor-directory-title {
+  color: #FFFFFF !important;
+  font-weight: 700;
+}
+
+.mentor-directory-subtitle {
+  color: #CBD5E1 !important;
+  font-size: 0.875rem;
+}
+
+/* Filter Card */
+.mentor-filter-card {
+  background: linear-gradient(160deg, #1A2C4E 0%, #101C34 100%) !important;
+  border: 1px solid #2A3F66 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important;
+}
+
+.mentor-filter-label {
+  color: #F1F5F9 !important;
+  font-weight: 600;
+  font-size: 0.8125rem;
+}
+
+.mentor-filter-heading {
+  color: #CBD5E1 !important;
+  font-weight: 600;
+  font-size: 0.8125rem;
+}
+
+.mentor-filter-input {
+  background-color: #152238 !important;
+  color: #F1F5F9 !important;
+  border: 1px solid #33486A !important;
+  border-radius: 8px;
+}
+
+.mentor-filter-input::placeholder {
+  color: #A8B6CA !important;
+}
+
+.mentor-filter-input:focus {
+  background-color: #172640 !important;
+  color: #FFFFFF !important;
+  border-color: #D6A04B !important;
+  box-shadow: 0 0 0 0.2rem rgba(214, 160, 75, 0.25) !important;
+}
+
+.mentor-filter-input option {
+  background-color: #152238;
+  color: #F1F5F9;
+}
+
+/* Category Filter Chips */
+.mentor-cat-chip {
+  background-color: #1D2D49 !important;
+  color: #CBD5E1 !important;
+  border: 1px solid #405575 !important;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.mentor-cat-chip:hover {
+  background-color: #253D60 !important;
+  color: #FFFFFF !important;
+  border-color: #D6A04B !important;
+}
+
+.mentor-cat-chip.selected,
+.btn-check:checked + .mentor-cat-chip {
+  background-color: #344B70 !important;
+  color: #FFFFFF !important;
+  border-color: #D6A04B !important;
+  box-shadow: 0 0 8px rgba(214, 160, 75, 0.35) !important;
+  font-weight: 600;
+}
+
+.mentor-count-display {
+  color: #CBD5E1 !important;
+  font-size: 0.8125rem;
+}
+
+.mentor-count-display strong {
+  color: #F1F5F9 !important;
+}
+
+.mentor-reset-btn {
+  color: #CBD5E1 !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.mentor-reset-btn:hover {
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.mentor-submit-filter-btn {
+  background: linear-gradient(135deg, #D6A04B 0%, #B88030 100%) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  font-weight: 600;
+}
+
+.mentor-submit-filter-btn:hover {
+  background: linear-gradient(135deg, #E2B263 0%, #C68A3A 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(214, 160, 75, 0.4) !important;
+}
+
+/* Mentor Profile Cards */
+.mentor-card {
+  background: linear-gradient(160deg, #1A2C4E 0%, #101C34 100%) !important;
+  border: 1px solid #2A3F66 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important;
+}
+
+.mentor-card:hover {
+  border-color: rgba(214, 160, 75, 0.65) !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(214, 160, 75, 0.15) !important;
+  transform: translateY(-3px);
+}
+
+.mentor-name {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  font-size: 1rem !important;
+}
+
+.mentor-designation {
+  color: #F1F5F9 !important;
+  font-weight: 600 !important;
+  font-size: 0.8125rem !important;
+}
+
+.mentor-company {
+  color: #CBD5E1 !important;
+  font-size: 0.8125rem !important;
+}
+
+.mentor-meta {
+  color: #CBD5E1 !important;
+  font-size: 0.75rem !important;
+}
+
+/* Badges */
+.mentor-badge-available {
+  background-color: rgba(34, 197, 94, 0.16) !important;
+  color: #4ADE80 !important;
+  border: 1px solid rgba(74, 222, 128, 0.35) !important;
+  font-weight: 600 !important;
+}
+
+.mentor-badge-limited {
+  background-color: rgba(234, 179, 8, 0.16) !important;
+  color: #FDE047 !important;
+  border: 1px solid rgba(234, 179, 8, 0.35) !important;
+  font-weight: 600 !important;
+}
+
+.mentor-badge-booked {
+  background-color: rgba(148, 163, 184, 0.16) !important;
+  color: #CBD5E1 !important;
+  border: 1px solid rgba(148, 163, 184, 0.3) !important;
+}
+
+.mentor-badge-unavailable {
+  background-color: rgba(148, 163, 184, 0.12) !important;
+  color: #94A3B8 !important;
+  border: 1px solid rgba(148, 163, 184, 0.25) !important;
+}
+
+.mentor-badge-mode,
+.mentor-badge-exp {
+  background-color: #1E3352 !important;
+  color: #E2E8F0 !important;
+  border: 1px solid #334B70 !important;
+  font-weight: 500 !important;
+}
+
+.mentor-categories-label {
+  color: #CBD5E1 !important;
+  font-size: 0.6875rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+.mentor-category-tag {
+  background-color: rgba(214, 160, 75, 0.18) !important;
+  color: #F6E2BD !important;
+  border: 1px solid rgba(214, 160, 75, 0.35) !important;
+  font-weight: 500 !important;
+}
+
+.mentor-badge-more {
+  background-color: #1E3352 !important;
+  color: #CBD5E1 !important;
+  border: 1px solid #334B70 !important;
+}
+
+.mentor-bio {
+  color: #CBD5E1 !important;
+  font-size: 0.8125rem !important;
+  line-height: 1.55 !important;
+}
+
+/* Card Buttons */
+.mentor-btn-profile {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
+  color: #F1F5F9 !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+}
+
+.mentor-btn-profile:hover {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.1) !important;
+}
+
+.mentor-btn-request {
+  background: linear-gradient(135deg, #D6A04B 0%, #B88030 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+}
+
+.mentor-btn-request:hover {
+  background: linear-gradient(135deg, #E2B263 0%, #C68A3A 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(214, 160, 75, 0.45) !important;
+}
+
+.mentor-card .border-top {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Request Modal Dark Mode */
+.mentor-modal-content {
+  background: linear-gradient(160deg, #1A2C4E 0%, #101C34 100%) !important;
+  border: 1px solid #2A3F66 !important;
+  color: #F1F5F9 !important;
+}
+
+.mentor-modal-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.mentor-modal-header .modal-title {
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+}
+
+.mentor-modal-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* ==========================================================================
+   Find a Mentor Directory — Light Mode Overrides
+   ========================================================================== */
+[data-theme="light"] .mentor-directory-title,
+[data-bs-theme="light"] .mentor-directory-title {
+  color: #0F172A !important;
+}
+
+[data-theme="light"] .mentor-directory-subtitle,
+[data-bs-theme="light"] .mentor-directory-subtitle {
+  color: #475569 !important;
+}
+
+[data-theme="light"] .mentor-filter-card,
+[data-bs-theme="light"] .mentor-filter-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+[data-theme="light"] .mentor-filter-label,
+[data-bs-theme="light"] .mentor-filter-label {
+  color: #1E293B !important;
+}
+
+[data-theme="light"] .mentor-filter-heading,
+[data-bs-theme="light"] .mentor-filter-heading {
+  color: #475569 !important;
+}
+
+[data-theme="light"] .mentor-filter-input,
+[data-bs-theme="light"] .mentor-filter-input {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  border: 1px solid #CBD5E1 !important;
+}
+
+[data-theme="light"] .mentor-filter-input::placeholder,
+[data-bs-theme="light"] .mentor-filter-input::placeholder {
+  color: #94A3B8 !important;
+}
+
+[data-theme="light"] .mentor-filter-input:focus,
+[data-bs-theme="light"] .mentor-filter-input:focus {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  border-color: #C68A3A !important;
+  box-shadow: 0 0 0 0.2rem rgba(198, 138, 58, 0.2) !important;
+}
+
+[data-theme="light"] .mentor-filter-input option,
+[data-bs-theme="light"] .mentor-filter-input option {
+  background-color: #FFFFFF;
+  color: #0F172A;
+}
+
+[data-theme="light"] .mentor-cat-chip,
+[data-bs-theme="light"] .mentor-cat-chip {
+  background-color: #F8FAFC !important;
+  color: #334155 !important;
+  border: 1px solid #CBD5E1 !important;
+}
+
+[data-theme="light"] .mentor-cat-chip:hover,
+[data-bs-theme="light"] .mentor-cat-chip:hover {
+  background-color: #F1F5F9 !important;
+  color: #0F172A !important;
+  border-color: #94A3B8 !important;
+}
+
+[data-theme="light"] .mentor-cat-chip.selected,
+[data-theme="light"] .btn-check:checked + .mentor-cat-chip,
+[data-bs-theme="light"] .mentor-cat-chip.selected,
+[data-bs-theme="light"] .btn-check:checked + .mentor-cat-chip {
+  background-color: #FDF8F0 !important;
+  color: #8A5818 !important;
+  border-color: #C68A3A !important;
+  box-shadow: 0 0 0 1px #C68A3A, 0 2px 8px rgba(198, 138, 58, 0.15) !important;
+}
+
+[data-theme="light"] .mentor-count-display,
+[data-bs-theme="light"] .mentor-count-display {
+  color: #475569 !important;
+}
+
+[data-theme="light"] .mentor-count-display strong,
+[data-bs-theme="light"] .mentor-count-display strong {
+  color: #0F172A !important;
+}
+
+[data-theme="light"] .mentor-reset-btn,
+[data-bs-theme="light"] .mentor-reset-btn {
+  color: #475569 !important;
+  border-color: #CBD5E1 !important;
+  background: #F8FAFC !important;
+}
+
+[data-theme="light"] .mentor-reset-btn:hover,
+[data-bs-theme="light"] .mentor-reset-btn:hover {
+  color: #0F172A !important;
+  background: #E2E8F0 !important;
+}
+
+[data-theme="light"] .mentor-card,
+[data-bs-theme="light"] .mentor-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+[data-theme="light"] .mentor-card:hover,
+[data-bs-theme="light"] .mentor-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+  border-color: #C68A3A !important;
+}
+
+[data-theme="light"] .mentor-name,
+[data-bs-theme="light"] .mentor-name {
+  color: #0F172A !important;
+}
+
+[data-theme="light"] .mentor-designation,
+[data-bs-theme="light"] .mentor-designation {
+  color: #1E293B !important;
+}
+
+[data-theme="light"] .mentor-company,
+[data-bs-theme="light"] .mentor-company {
+  color: #475569 !important;
+}
+
+[data-theme="light"] .mentor-meta,
+[data-bs-theme="light"] .mentor-meta {
+  color: #64748B !important;
+}
+
+[data-theme="light"] .mentor-badge-available,
+[data-bs-theme="light"] .mentor-badge-available {
+  background-color: #DCFCE7 !important;
+  color: #15803D !important;
+  border: 1px solid #86EFAC !important;
+}
+
+[data-theme="light"] .mentor-badge-limited,
+[data-bs-theme="light"] .mentor-badge-limited {
+  background-color: #FEF9C3 !important;
+  color: #854D0E !important;
+  border: 1px solid #FDE047 !important;
+}
+
+[data-theme="light"] .mentor-badge-booked,
+[data-bs-theme="light"] .mentor-badge-booked {
+  background-color: #F1F5F9 !important;
+  color: #475569 !important;
+  border: 1px solid #CBD5E1 !important;
+}
+
+[data-theme="light"] .mentor-badge-unavailable,
+[data-bs-theme="light"] .mentor-badge-unavailable {
+  background-color: #F1F5F9 !important;
+  color: #94A3B8 !important;
+  border: 1px solid #E2E8F0 !important;
+}
+
+[data-theme="light"] .mentor-badge-mode,
+[data-theme="light"] .mentor-badge-exp,
+[data-bs-theme="light"] .mentor-badge-mode,
+[data-bs-theme="light"] .mentor-badge-exp {
+  background-color: #F8FAFC !important;
+  color: #334155 !important;
+  border: 1px solid #E2E8F0 !important;
+}
+
+[data-theme="light"] .mentor-categories-label,
+[data-bs-theme="light"] .mentor-categories-label {
+  color: #64748B !important;
+}
+
+[data-theme="light"] .mentor-category-tag,
+[data-bs-theme="light"] .mentor-category-tag {
+  background-color: #FDF8F0 !important;
+  color: #9C671B !important;
+  border: 1px solid #E8D0A9 !important;
+}
+
+[data-theme="light"] .mentor-badge-more,
+[data-bs-theme="light"] .mentor-badge-more {
+  background-color: #F8FAFC !important;
+  color: #64748B !important;
+  border: 1px solid #E2E8F0 !important;
+}
+
+[data-theme="light"] .mentor-bio,
+[data-bs-theme="light"] .mentor-bio {
+  color: #334155 !important;
+}
+
+[data-theme="light"] .mentor-btn-profile,
+[data-bs-theme="light"] .mentor-btn-profile {
+  background-color: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #0F172A !important;
+}
+
+[data-theme="light"] .mentor-btn-profile:hover,
+[data-bs-theme="light"] .mentor-btn-profile:hover {
+  background-color: #F1F5F9 !important;
+  color: #0F172A !important;
+  border-color: #94A3B8 !important;
+}
+
+[data-theme="light"] .mentor-card .border-top,
+[data-bs-theme="light"] .mentor-card .border-top {
+  border-color: #E2E8F0 !important;
+}
+
+[data-theme="light"] .mentor-modal-content,
+[data-bs-theme="light"] .mentor-modal-content {
+  background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #0F172A !important;
+}
+
+[data-theme="light"] .mentor-modal-header,
+[data-bs-theme="light"] .mentor-modal-header {
+  border-bottom: 1px solid #E2E8F0 !important;
+}
+
+[data-theme="light"] .mentor-modal-header .modal-title,
+[data-bs-theme="light"] .mentor-modal-header .modal-title {
+  color: #0F172A !important;
+}
+
+[data-theme="light"] .mentor-modal-footer,
+[data-bs-theme="light"] .mentor-modal-footer {
+  border-top: 1px solid #E2E8F0 !important;
+}
+

@@ -70,6 +70,11 @@ class User extends Authenticatable
         return $this->hasMany(MentorshipRequest::class, 'mentor_id');
     }
 
+    public function jobApplications(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(JobApplication::class);
+    }
+
     public function isStudent(): bool
     {
         return $this->hasRole('student');

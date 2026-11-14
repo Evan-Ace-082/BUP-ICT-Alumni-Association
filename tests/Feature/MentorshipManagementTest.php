@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Alumni;
+use App\Models\Batch;
 use App\Models\MentorshipRequest;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
@@ -21,11 +22,17 @@ class MentorshipManagementTest extends TestCase
 
     protected function alumniUser(bool $mentor = false): array
     {
+        $year = $mentor ? 2020 : 2025;
+        $batch = Batch::factory()->create([
+            'admission_year' => $year - 3,
+            'graduation_year' => $year,
+        ]);
         $user = User::factory()->create();
         $alumni = Alumni::factory()->active()->create([
             'user_id' => $user->id,
+            'batch_id' => $batch->id,
             'mentorship' => $mentor,
-            'graduation_year' => $mentor ? 2020 : 2024,
+            'graduation_year' => $year,
         ]);
 
         return [$user, $alumni];
@@ -141,7 +148,7 @@ class MentorshipManagementTest extends TestCase
     {
         [$user, $alumni] = $this->alumniUser(mentor: true);
 
-        $this->actingAs($user)->post("/dashboard/mentorship/{$alumni->id}/request")->assertStatus(422);
+        $this->actingAs($user)->postJson("/dashboard/mentorship/{$alumni->id}/request")->assertStatus(422);
     }
 
     public function test_a_duplicate_pending_request_to_the_same_mentor_is_rejected(): void
@@ -150,7 +157,7 @@ class MentorshipManagementTest extends TestCase
         [, $mentorAlumni] = $this->alumniUser(mentor: true);
 
         $this->actingAs($mentee)->post("/dashboard/mentorship/{$mentorAlumni->id}/request");
-        $response = $this->actingAs($mentee)->post("/dashboard/mentorship/{$mentorAlumni->id}/request");
+        $response = $this->actingAs($mentee)->postJson("/dashboard/mentorship/{$mentorAlumni->id}/request");
 
         $response->assertStatus(422);
         $this->assertEquals(1, MentorshipRequest::count());

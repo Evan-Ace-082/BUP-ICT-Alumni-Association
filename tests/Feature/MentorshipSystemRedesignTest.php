@@ -197,6 +197,25 @@ class MentorshipSystemRedesignTest extends TestCase
         $this->assertTrue($studentUser->fresh()->hasRole('alumni'));
     }
 
+    public function test_senior_alumni_can_view_accessible_become_mentor_form(): void
+    {
+        [$seniorUser, $seniorAlumni] = $this->createVerifiedAlumni(2019);
+
+        $response = $this->actingAs($seniorUser)->get('/dashboard/mentorship/become-a-mentor');
+
+        $response->assertOk();
+        $response->assertSee('Senior Alumni Mentor Registration');
+        $response->assertSee('mentor-category-card');
+        $response->assertSee('mentor-category-title');
+        $response->assertSee('mentor-category-desc');
+        $response->assertSee('mentor-form-section');
+        $response->assertSee('mentor-section-heading');
+        $response->assertSee('mentor-readonly-lbl');
+        $response->assertSee('mentor-readonly-val');
+        $response->assertSee($seniorAlumni->full_name);
+        $response->assertSee($seniorAlumni->student_id);
+    }
+
     public function test_senior_alumni_can_apply_and_admin_can_approve_mentor(): void
     {
         [$seniorUser, $seniorAlumni] = $this->createVerifiedAlumni(2019);
@@ -349,9 +368,9 @@ class MentorshipSystemRedesignTest extends TestCase
         // Mentor has 0 remaining slots
         $this->assertEquals(0, $mentorProfile->fresh()->remaining_slots);
 
-        // Mentee 2 attempts request -> rejected with 422
+        // Mentee 2 attempts request -> rejected with 422 JSON
         $this->actingAs($mentee2)
-            ->post("/dashboard/mentorship/mentors/{$mentorProfile->id}/request", [
+            ->postJson("/dashboard/mentorship/mentors/{$mentorProfile->id}/request", [
                 'message' => 'Can I join your mentorship?',
             ])
             ->assertStatus(422);

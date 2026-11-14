@@ -11,6 +11,9 @@ class DigitalIdController extends Controller
     public function show(Request $request)
     {
         $user = Auth::user();
+
+        abort_if($user->isStudent() && ! $user->isAlumni(), 403, 'Digital Alumni ID is exclusively available for verified alumni.');
+
         $alumni = $user->alumni;
 
         if ($alumni) {

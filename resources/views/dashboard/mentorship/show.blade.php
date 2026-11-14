@@ -7,6 +7,10 @@
     <div class="alert alert-success small mb-4">{{ session('status') }}</div>
   @endif
 
+  @if (session('error'))
+    <div class="alert alert-danger small mb-4">{{ session('error') }}</div>
+  @endif
+
   @if ($errors->any())
     <div class="alert alert-danger small mb-4">
       <ul class="mb-0 ps-3">

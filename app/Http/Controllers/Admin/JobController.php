@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\JobApplication;
 use App\Models\JobListing;
+use App\Notifications\InternshipApplicationStatusUpdated;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
@@ -30,6 +32,11 @@ class JobController extends Controller
             'company' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
             'employment_type' => ['required', Rule::in(JobListing::EMPLOYMENT_TYPES)],
+            'category' => ['nullable', 'string', 'max:255'],
+            'work_mode' => ['nullable', Rule::in(['remote', 'on-site', 'hybrid'])],
+            'is_paid' => ['nullable', 'boolean'],
+            'duration' => ['nullable', 'string', 'max:255'],
+            'skills_required' => ['nullable', 'string', 'max:1000'],
             'location' => ['nullable', 'string', 'max:255'],
             'country' => ['nullable', 'string', 'max:255'],
             'salary' => ['nullable', 'string', 'max:255'],
@@ -89,5 +96,38 @@ class JobController extends Controller
         $job->delete();
 
         return back()->with('status', 'Job listing removed.');
+    }
+
+    public function applications(JobListing $job)
+    {
+        $applications = $job->applications()->with(['user', 'student.batch'])->latest()->paginate(20);
+
+        return view('admin.jobs.applications', compact('job', 'applications'));
+    }
+
+    public function updateApplicationStatus(Request $request, JobApplication $application)
+    {
+        $validated = $request->validate([
+            'status' => ['required', Rule::in([
+                JobApplication::STATUS_SUBMITTED,
+                JobApplication::STATUS_UNDER_REVIEW,
+                JobApplication::STATUS_SHORTLISTED,
+                JobApplication::STATUS_INTERVIEW,
+                JobApplication::STATUS_ACCEPTED,
+                JobApplication::STATUS_REJECTED,
+            ])],
+            'notes' => ['nullable', 'string', 'max:1000'],
+        ]);
+
+        $application->update([
+            'status' => $validated['status'],
+            'notes' => $validated['notes'] ?? $application->notes,
+            'reviewed_at' => now(),
+        ]);
+
+        // Send real-time/mail notification to the student applicant
+        $application->user->notify(new InternshipApplicationStatusUpdated($application));
+
+        return back()->with('status', "Application for {$application->full_name} updated to {$application->status_label}.");
     }
 }

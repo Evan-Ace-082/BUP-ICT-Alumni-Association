@@ -7,6 +7,7 @@ use App\Http\Controllers\Dashboard\ElectionVotingController;
 use App\Http\Controllers\Dashboard\JobController;
 use App\Http\Controllers\Dashboard\MentorshipController;
 use App\Http\Controllers\Dashboard\ProfileController;
+use App\Http\Controllers\Dashboard\StudentInternshipController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -70,6 +71,16 @@ Route::middleware('auth')->prefix('dashboard')->name('dashboard.')->group(functi
         Route::get('/{job}/edit', [JobController::class, 'edit'])->name('edit');
         Route::put('/{job}', [JobController::class, 'update'])->name('update');
         Route::patch('/{job}/close', [JobController::class, 'close'])->name('close');
+    });
+
+    // Student Internship Board & Application Tracking
+    Route::prefix('internships')->name('internships.')->group(function () {
+        Route::get('/', [StudentInternshipController::class, 'index'])->name('index');
+        Route::get('/my-applications', [StudentInternshipController::class, 'myApplications'])->name('my-applications');
+        Route::get('/applications/{application}', [StudentInternshipController::class, 'showApplication'])->name('applications.show');
+        Route::patch('/applications/{application}/withdraw', [StudentInternshipController::class, 'withdraw'])->name('applications.withdraw');
+        Route::get('/{job}', [StudentInternshipController::class, 'show'])->name('show');
+        Route::post('/{job}/apply', [StudentInternshipController::class, 'apply'])->name('apply');
     });
 
     Route::prefix('elections')->name('elections.')->group(function () {

@@ -18,35 +18,52 @@ class BatchSeeder extends Seeder
      */
     public function run(): void
     {
-        for ($number = 1; $number <= 8; $number++) {
+        $officialBatches = [
+            1 => ['admission' => 2015, 'graduation' => 2018, 'reason' => null],
+            2 => ['admission' => 2016, 'graduation' => 2019, 'reason' => null],
+            3 => ['admission' => 2017, 'graduation' => 2020, 'reason' => null],
+            4 => ['admission' => 2018, 'graduation' => 2021, 'reason' => null],
+            5 => ['admission' => 2019, 'graduation' => 2022, 'reason' => null],
+            6 => ['admission' => 2020, 'graduation' => 2023, 'reason' => null],
+            7 => ['admission' => 2021, 'graduation' => 2024, 'reason' => null],
+            8 => ['admission' => 2022, 'graduation' => 2025, 'reason' => null],
+        ];
+
+        foreach ($officialBatches as $number => $data) {
             $code = str_pad((string) $number, 2, '0', STR_PAD_LEFT);
 
             Batch::updateOrCreate(
                 ['batch_code' => "B{$code}"],
                 [
                     'batch_name' => "Batch {$code}",
-                    'session' => null,
-                    'graduation_year' => null,
+                    'session' => $data['admission'] . '-' . ($data['admission'] + 1),
+                    'admission_year' => $data['admission'],
+                    'graduation_year' => $data['graduation'],
+                    'duration_exception_reason' => $data['reason'],
                     'description' => null,
                     'status' => 'active',
                 ]
             );
         }
 
-        // Real official batch identifiers, confirmed directly against
-        // the actual Master Excel (not derived, guessed, or mapped
-        // onto the placeholder Batch 01-08 codes above — they are
-        // unrelated identifiers). batch_code is the EXACT string the
-        // importer's exact-match logic must match against; do not
-        // reformat it. batch_name is a cosmetic space-separated
-        // rendering of the same confirmed code, not new information.
-        foreach (['BICE-2015', 'BICE-2016', 'BICE-2017', 'BICE-2018', 'BICE-2019'] as $code) {
+        // Real official batch identifiers from Master Excel (BICE-2015 through BICE-2019)
+        $biceBatches = [
+            'BICE-2015' => ['admission' => 2015, 'graduation' => 2018],
+            'BICE-2016' => ['admission' => 2016, 'graduation' => 2019],
+            'BICE-2017' => ['admission' => 2017, 'graduation' => 2020],
+            'BICE-2018' => ['admission' => 2018, 'graduation' => 2021],
+            'BICE-2019' => ['admission' => 2019, 'graduation' => 2022],
+        ];
+
+        foreach ($biceBatches as $code => $data) {
             Batch::updateOrCreate(
                 ['batch_code' => $code],
                 [
                     'batch_name' => str_replace('-', ' ', $code),
-                    'session' => null,
-                    'graduation_year' => null,
+                    'session' => $data['admission'] . '-' . ($data['admission'] + 1),
+                    'admission_year' => $data['admission'],
+                    'graduation_year' => $data['graduation'],
+                    'duration_exception_reason' => null,
                     'description' => null,
                     'status' => 'active',
                 ]

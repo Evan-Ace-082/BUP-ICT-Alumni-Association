@@ -62,6 +62,12 @@
                 <td>{{ $job->deadline ? $job->deadline->format('M d, Y') : '—' }}</td>
                 <td class="text-end">
                   <div class="d-inline-flex gap-1 align-items-center">
+                    <a href="{{ route('admin.jobs.applications', $job) }}" class="btn btn-sm btn-outline-secondary position-relative">
+                      Applications
+                      @if ($job->applications()->count() > 0)
+                        <span class="badge bg-brass text-ink ms-1">{{ $job->applications()->count() }}</span>
+                      @endif
+                    </a>
                     <a href="{{ route('admin.jobs.edit', $job) }}" class="btn btn-sm btn-outline-ink">Edit</a>
                     @if ($job->status !== 'published')
                       <form method="POST" action="{{ route('admin.jobs.publish', $job) }}" class="d-inline">

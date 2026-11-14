@@ -55,12 +55,17 @@ class AdminBatchManagementTest extends TestCase
         $this->actingAs($admin)->post('/admin/batches', [
             'batch_name' => 'Batch 2020',
             'batch_code' => 'BICE-2020',
-            'session' => '2020-2021',
+            'session' => '2017-2018',
+            'admission_year' => 2017,
             'graduation_year' => 2020,
             'status' => 'active',
         ])->assertRedirect('/admin/batches');
 
-        $this->assertDatabaseHas('batches', ['batch_code' => 'BICE-2020']);
+        $this->assertDatabaseHas('batches', [
+            'batch_code' => 'BICE-2020',
+            'admission_year' => 2017,
+            'graduation_year' => 2020,
+        ]);
     }
 
     public function test_duplicate_batch_code_is_rejected(): void
@@ -71,6 +76,8 @@ class AdminBatchManagementTest extends TestCase
         $this->actingAs($admin)->post('/admin/batches', [
             'batch_name' => 'A Different Name',
             'batch_code' => 'BICE-2020',
+            'admission_year' => 2017,
+            'graduation_year' => 2020,
             'status' => 'active',
         ])->assertSessionHasErrors('batch_code');
 
@@ -85,6 +92,8 @@ class AdminBatchManagementTest extends TestCase
         $this->actingAs($admin)->post('/admin/batches', [
             'batch_name' => 'Batch 2020',
             'batch_code' => 'A-DIFFERENT-CODE',
+            'admission_year' => 2017,
+            'graduation_year' => 2020,
             'status' => 'active',
         ])->assertSessionHasErrors('batch_name');
     }
@@ -97,6 +106,8 @@ class AdminBatchManagementTest extends TestCase
         $this->actingAs($admin)->put("/admin/batches/{$batch->id}", [
             'batch_name' => 'New Name',
             'batch_code' => $batch->batch_code,
+            'admission_year' => $batch->admission_year,
+            'graduation_year' => $batch->graduation_year,
             'status' => 'active',
         ])->assertRedirect('/admin/batches');
 
@@ -111,6 +122,8 @@ class AdminBatchManagementTest extends TestCase
         $this->actingAs($admin)->put("/admin/batches/{$batch->id}", [
             'batch_name' => 'Same Name',
             'batch_code' => 'SAME-CODE',
+            'admission_year' => $batch->admission_year,
+            'graduation_year' => $batch->graduation_year,
             'status' => 'inactive',
         ])->assertRedirect('/admin/batches');
 

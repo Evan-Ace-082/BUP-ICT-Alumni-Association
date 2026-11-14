@@ -7,6 +7,10 @@
     <div class="alert alert-success small mb-4">{{ session('status') }}</div>
   @endif
 
+  @if (session('error'))
+    <div class="alert alert-danger small mb-4">{{ session('error') }}</div>
+  @endif
+
   @if ($errors->any())
     <div class="alert alert-danger small mb-4">
       <ul class="mb-0 ps-3">
@@ -35,8 +39,8 @@
   <div class="card-feature mb-4">
     <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
       <div>
-        <h2 class="h5 mb-1">Senior Alumni Mentor Registration</h2>
-        <p class="text-muted-slate small mb-0">
+        <h2 class="h5 mb-1 mentor-form-title">Senior Alumni Mentor Registration</h2>
+        <p class="small mb-0 mentor-form-subtitle">
           Share your industry knowledge, career insights, and guidance with currently enrolled BUP ICT students and newest graduates.
         </p>
       </div>
@@ -47,9 +51,9 @@
       @csrf
 
       {{-- Section A: Basic Identity (Read-only from verified official alumni record) --}}
-      <div class="border rounded p-3 mb-4 bg-paper-subtle">
-        <h3 class="h6 text-ink-900 mb-3 d-flex align-items-center gap-2">
-          <span class="badge bg-brass text-white" style="width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px;">A</span>
+      <div class="mentor-form-section p-3 mb-4">
+        <h3 class="h6 mentor-section-heading mb-3 d-flex align-items-center gap-2">
+          <span class="mentor-step-badge">A</span>
           Official Alumni Identity (Verified)
         </h3>
         <p class="small text-muted-slate mb-3">These official identity credentials cannot be modified through the mentorship form.</p>
@@ -67,24 +71,24 @@
           <div class="col-md-10">
             <div class="row g-2">
               <div class="col-md-4">
-                <label class="form-label small text-muted-slate mb-0">Full Name</label>
-                <div class="fw-semibold">{{ $alumni->full_name }}</div>
+                <span class="mentor-readonly-lbl d-block mb-1">Full Name</span>
+                <div class="mentor-readonly-val">{{ $alumni->full_name }}</div>
               </div>
               <div class="col-md-4">
-                <label class="form-label small text-muted-slate mb-0">Student ID</label>
-                <div class="fw-semibold">{{ $alumni->student_id }}</div>
+                <span class="mentor-readonly-lbl d-block mb-1">Student ID</span>
+                <div class="mentor-readonly-val">{{ $alumni->student_id }}</div>
               </div>
               <div class="col-md-4">
-                <label class="form-label small text-muted-slate mb-0">Batch &amp; Graduation</label>
-                <div class="fw-semibold">{{ $alumni->batch?->batch_code }} &middot; Graduated {{ $alumni->graduation_year ?? 'N/A' }}</div>
+                <span class="mentor-readonly-lbl d-block mb-1">Batch &amp; Graduation</span>
+                <div class="mentor-readonly-val">{{ $alumni->batch?->batch_code }} &middot; Graduated {{ $alumni->graduation_year ?? 'N/A' }}</div>
               </div>
               <div class="col-md-6 mt-2">
-                <label class="form-label small text-muted-slate mb-0">Registered Email</label>
-                <div class="small">{{ $user->email }}</div>
+                <span class="mentor-readonly-lbl d-block mb-1">Registered Email</span>
+                <div class="mentor-readonly-val small">{{ $user->email }}</div>
               </div>
               <div class="col-md-6 mt-2">
-                <label class="form-label small text-muted-slate mb-0">Contact Phone (Private)</label>
-                <div class="small">{{ $alumni->phone ?? ($user->phone ?? 'Not set') }}</div>
+                <span class="mentor-readonly-lbl d-block mb-1">Contact Phone (Private)</span>
+                <div class="mentor-readonly-val small">{{ $alumni->phone ?? ($user->phone ?? 'Not set') }}</div>
               </div>
             </div>
           </div>
@@ -92,12 +96,11 @@
       </div>
 
       {{-- Section B: Professional Information --}}
-      <div class="border rounded p-3 mb-4">
-        <h3 class="h6 text-ink-900 mb-3 d-flex align-items-center gap-2">
-          <span class="badge bg-brass text-white" style="width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px;">B</span>
+      <div class="mentor-form-section p-3 mb-4">
+        <h3 class="h6 mentor-section-heading mb-3 d-flex align-items-center gap-2">
+          <span class="mentor-step-badge">B</span>
           Professional Background
         </h3>
-
         <div class="row g-3">
           <div class="col-md-6">
             <label class="form-label small fw-semibold" for="current_designation">Current Designation / Job Title <span class="text-danger">*</span></label>
@@ -136,9 +139,9 @@
       </div>
 
       {{-- Section C: Mentorship Information & Categories --}}
-      <div class="border rounded p-3 mb-4">
-        <h3 class="h6 text-ink-900 mb-2 d-flex align-items-center gap-2">
-          <span class="badge bg-brass text-white" style="width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px;">C</span>
+      <div class="mentor-form-section p-3 mb-4">
+        <h3 class="h6 mentor-section-heading mb-2 d-flex align-items-center gap-2">
+          <span class="mentor-step-badge">C</span>
           Mentorship Expertise &amp; Preferences
         </h3>
         <p class="small text-muted-slate mb-3">
@@ -150,14 +153,15 @@
           <div class="row g-2">
             @php $selectedCats = old('categories', $profile ? $profile->categories->pluck('id')->toArray() : []); @endphp
             @foreach ($categories as $cat)
+              @php $isChecked = in_array($cat->id, $selectedCats); @endphp
               <div class="col-md-6 col-lg-4">
-                <div class="form-check p-2 border rounded h-100 bg-white" style="cursor: pointer;">
-                  <input class="form-check-input ms-1" type="checkbox" name="categories[]" value="{{ $cat->id }}" id="cat_{{ $cat->id }}" {{ in_array($cat->id, $selectedCats) ? 'checked' : '' }}>
-                  <label class="form-check-label ps-2 small fw-semibold d-block" for="cat_{{ $cat->id }}" style="cursor: pointer;">
-                    {{ $cat->name }}
-                    <span class="d-block text-muted-slate fw-normal" style="font-size: 11px;">{{ Str::limit($cat->description, 60) }}</span>
-                  </label>
-                </div>
+                <label class="mentor-category-card d-flex align-items-start gap-2 p-3 rounded h-100 {{ $isChecked ? 'selected' : '' }}" for="cat_{{ $cat->id }}">
+                  <input class="form-check-input flex-shrink-0 mt-1 mentor-category-checkbox" type="checkbox" name="categories[]" value="{{ $cat->id }}" id="cat_{{ $cat->id }}" {{ $isChecked ? 'checked' : '' }}>
+                  <div class="flex-grow-1">
+                    <span class="mentor-category-title d-block mb-1">{{ $cat->name }}</span>
+                    <span class="mentor-category-desc d-block">{{ Str::limit($cat->description, 70) }}</span>
+                  </div>
+                </label>
               </div>
             @endforeach
           </div>
@@ -219,9 +223,9 @@
       </div>
 
       {{-- Section D: Personal Statement --}}
-      <div class="border rounded p-3 mb-4">
-        <h3 class="h6 text-ink-900 mb-2 d-flex align-items-center gap-2">
-          <span class="badge bg-brass text-white" style="width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px;">D</span>
+      <div class="mentor-form-section p-3 mb-4">
+        <h3 class="h6 mentor-section-heading mb-2 d-flex align-items-center gap-2">
+          <span class="mentor-step-badge">D</span>
           Personal Statement
         </h3>
         <label class="form-label small fw-semibold" for="personal_statement">
@@ -237,3 +241,23 @@
     </form>
   </div>
 @endsection
+
+@push('scripts')
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const checkboxes = document.querySelectorAll('.mentor-category-checkbox');
+    checkboxes.forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        const card = this.closest('.mentor-category-card');
+        if (card) {
+          if (this.checked) {
+            card.classList.add('selected');
+          } else {
+            card.classList.remove('selected');
+          }
+        }
+      });
+    });
+  });
+</script>
+@endpush

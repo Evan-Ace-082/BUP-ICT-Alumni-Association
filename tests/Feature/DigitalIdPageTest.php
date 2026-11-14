@@ -144,3 +144,4 @@ class DigitalIdPageTest extends TestCase
         $publicResponse->assertSee($alumni->alumni_id);
     }
 }
+

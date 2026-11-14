@@ -12,7 +12,21 @@ class ProfileController extends Controller
 {
     public function edit()
     {
-        $alumni = Auth::user()->alumni;
+        $user = Auth::user();
+
+        if ($user->isStudent() && ! $user->isAlumni()) {
+            $student = $user->student;
+            if ($student) {
+                $student->load('batch');
+            }
+
+            return view('dashboard.student-profile', [
+                'user' => $user,
+                'student' => $student,
+            ]);
+        }
+
+        $alumni = $user->alumni;
 
         if ($alumni) {
             Gate::authorize('view', $alumni);
@@ -26,6 +40,40 @@ class ProfileController extends Controller
     public function update(UpdateAlumniProfileRequest $request)
     {
         $user = Auth::user();
+
+        if ($user->isStudent() && ! $user->isAlumni()) {
+            $student = $user->student;
+            $data = $request->validated();
+
+            if (array_key_exists('phone', $data)) {
+                $user->update(['phone' => $data['phone']]);
+                if ($student) {
+                    $student->update(['phone' => $data['phone']]);
+                }
+            }
+
+            if ($request->hasFile('photo')) {
+                $oldPhoto = $student?->profile_photo;
+                $newPath = $request->file('photo')->store('student-photos', 'public');
+
+                if (! $newPath) {
+                    return back()->withErrors([
+                        'photo' => 'The photo could not be uploaded. Please try again.',
+                    ]);
+                }
+
+                if ($student) {
+                    $student->update(['profile_photo' => $newPath]);
+                }
+
+                if ($oldPhoto && $oldPhoto !== $newPath && Storage::disk('public')->exists($oldPhoto)) {
+                    Storage::disk('public')->delete($oldPhoto);
+                }
+            }
+
+            return back()->with('status', 'Student profile updated successfully.');
+        }
+
         $alumni = $user->alumni;
 
         if ($alumni) {

@@ -144,6 +144,8 @@ Route::middleware(['auth', EnsureUserIsAdmin::class])->prefix('admin')->name('ad
         Route::patch('/{job}/publish', [JobController::class, 'publish'])->name('publish');
         Route::patch('/{job}/close', [JobController::class, 'close'])->name('close');
         Route::delete('/{job}', [JobController::class, 'destroy'])->name('destroy');
+        Route::get('/{job}/applications', [JobController::class, 'applications'])->name('applications');
+        Route::patch('/applications/{application}/status', [JobController::class, 'updateApplicationStatus'])->name('applications.status');
     });
 
     Route::prefix('events')->name('events.')->group(function () {

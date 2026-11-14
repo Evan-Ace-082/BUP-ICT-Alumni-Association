@@ -13,6 +13,11 @@ class JobController extends Controller
 {
     public function index()
     {
+        $user = Auth::user();
+        if ($user && $user->isStudent() && ! $user->isAlumni()) {
+            return redirect()->route('dashboard.internships.index');
+        }
+
         $jobs = JobListing::published()->with('poster')->latest()->paginate(10);
         $myJobs = JobListing::where('posted_by', Auth::id())->latest()->get();
 
@@ -21,6 +26,9 @@ class JobController extends Controller
 
     public function create()
     {
+        $user = Auth::user();
+        abort_if($user && $user->isStudent() && ! $user->isAlumni(), 403, 'Students are not authorized to post or manage job listings.');
+
         return view('dashboard.jobs.create');
     }
 
@@ -31,6 +39,11 @@ class JobController extends Controller
             'company' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
             'employment_type' => ['required', Rule::in(JobListing::EMPLOYMENT_TYPES)],
+            'category' => ['nullable', 'string', 'max:255'],
+            'work_mode' => ['nullable', Rule::in(['remote', 'on-site', 'hybrid'])],
+            'is_paid' => ['nullable', 'boolean'],
+            'duration' => ['nullable', 'string', 'max:255'],
+            'skills_required' => ['nullable', 'string', 'max:1000'],
             'location' => ['nullable', 'string', 'max:255'],
             'country' => ['nullable', 'string', 'max:255'],
             'salary' => ['nullable', 'string', 'max:255'],
@@ -42,6 +55,9 @@ class JobController extends Controller
 
     public function store(Request $request)
     {
+        $user = Auth::user();
+        abort_if($user && $user->isStudent() && ! $user->isAlumni(), 403, 'Students are not authorized to post or manage job listings.');
+
         $data = $request->validate($this->rules());
         $data['posted_by'] = Auth::id();
         $data['status'] = JobListing::STATUS_PUBLISHED;
@@ -53,6 +69,9 @@ class JobController extends Controller
 
     public function edit(JobListing $job)
     {
+        $user = Auth::user();
+        abort_if($user && $user->isStudent() && ! $user->isAlumni(), 403, 'Students are not authorized to post or manage job listings.');
+
         Gate::authorize('update', $job);
 
         return view('dashboard.jobs.edit', compact('job'));
@@ -60,6 +79,9 @@ class JobController extends Controller
 
     public function update(Request $request, JobListing $job)
     {
+        $user = Auth::user();
+        abort_if($user && $user->isStudent() && ! $user->isAlumni(), 403, 'Students are not authorized to post or manage job listings.');
+
         Gate::authorize('update', $job);
 
         $job->update($request->validate($this->rules()));
@@ -69,6 +91,9 @@ class JobController extends Controller
 
     public function close(JobListing $job)
     {
+        $user = Auth::user();
+        abort_if($user && $user->isStudent() && ! $user->isAlumni(), 403, 'Students are not authorized to post or manage job listings.');
+
         Gate::authorize('update', $job);
 
         $job->update(['status' => JobListing::STATUS_CLOSED]);

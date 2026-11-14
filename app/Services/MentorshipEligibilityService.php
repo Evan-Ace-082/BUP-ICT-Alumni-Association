@@ -8,6 +8,7 @@ use App\Models\MentorProfile;
 use App\Models\MentorshipEligibilityOverride;
 use App\Models\MentorshipRequest;
 use App\Models\MentorshipSetting;
+use App\Models\Student;
 use App\Models\User;
 
 class MentorshipEligibilityService
@@ -71,6 +72,69 @@ class MentorshipEligibilityService
             ? Batch::where('graduation_year', $latestYear)->pluck('batch_code')->toArray()
             : [];
 
+        // Per-batch data audit
+        $batchAudits = [];
+        $batches = Batch::with(['alumni:id,batch_id,graduation_year'])
+            ->orderBy('batch_code')
+            ->get();
+
+        $totalMismatches = 0;
+        $totalMissingAlumniYears = 0;
+        $batchesWithIssues = 0;
+
+        foreach ($batches as $batch) {
+            $alumni = $batch->alumni;
+            $alumniCount = $alumni->count();
+            $missingGradYearCount = $alumni->whereNull('graduation_year')->count();
+            $mismatchCount = 0;
+
+            if ($batch->graduation_year) {
+                $mismatchCount = $alumni
+                    ->whereNotNull('graduation_year')
+                    ->where('graduation_year', '!==', (int) $batch->graduation_year)
+                    ->count();
+            }
+
+            $issues = [];
+            if (! $batch->graduation_year) {
+                $issues[] = 'Batch is missing an official graduation year.';
+            }
+            if (! $batch->admission_year) {
+                $issues[] = 'Batch is missing an official admission year.';
+            }
+            if ($missingGradYearCount > 0) {
+                $issues[] = "{$missingGradYearCount} alumni record(s) have empty graduation year.";
+            }
+            if ($mismatchCount > 0) {
+                $issues[] = "{$mismatchCount} alumni record(s) have graduation year differing from official batch ({$batch->graduation_year}).";
+            }
+
+            $hasIssues = count($issues) > 0;
+            if ($hasIssues) {
+                $batchesWithIssues++;
+            }
+            $totalMismatches += $mismatchCount;
+            $totalMissingAlumniYears += $missingGradYearCount;
+
+            $batchAudits[] = [
+                'id' => $batch->id,
+                'batch_code' => $batch->batch_code,
+                'batch_name' => $batch->batch_name,
+                'admission_year' => $batch->admission_year,
+                'graduation_year' => $batch->graduation_year,
+                'academic_duration' => $batch->academic_duration,
+                'duration_label' => $batch->academic_duration_label,
+                'is_standard' => $batch->isStandardDuration(),
+                'has_exception' => $batch->hasDurationException(),
+                'exception_reason' => $batch->duration_exception_reason,
+                'alumni_count' => $alumniCount,
+                'missing_grad_year_count' => $missingGradYearCount,
+                'mismatch_count' => $mismatchCount,
+                'has_issues' => $hasIssues,
+                'issues' => $issues,
+            ];
+        }
+
         return [
             'mode' => $this->settings->cohort_mode,
             'configured_year' => $this->settings->latest_graduation_year,
@@ -83,6 +147,10 @@ class MentorshipEligibilityService
             'verified_alumni_with_year' => $verifiedAlumniWithYear,
             'latest_cohort_batches' => $latestBatches,
             'is_auto_ready' => ($batchesWithoutYear === 0 && $verifiedAlumni > 0),
+            'batch_audits' => $batchAudits,
+            'total_mismatches' => $totalMismatches,
+            'total_missing_alumni_years' => $totalMissingAlumniYears,
+            'batches_with_issues' => $batchesWithIssues,
         ];
     }
 
@@ -115,16 +183,25 @@ class MentorshipEligibilityService
         // 2. Check if user is a registered current student
         if ($user->hasRole('student') || $user->student) {
             $student = $user->student;
-            $isVerified = $student ? $student->isVerified() : true;
+            $isVerified = $student ? $student->isVerified() : false;
+            $isRejected = $student && $student->verification_status === Student::VERIFICATION_STATUS_REJECTED;
+
+            $reason = 'Current student verification pending.';
+            if ($isVerified) {
+                $reason = 'Verified current student.';
+            } elseif ($isRejected) {
+                $reason = 'Current student verification rejected.';
+            }
 
             return [
                 'can_find_mentor' => $isVerified,
                 'can_apply_as_mentor' => false,
                 'is_active_mentor' => false,
                 'role_type' => 'student',
+                'student_verification_status' => $student?->verification_status ?? 'pending',
                 'override_applied' => false,
                 'override_type' => null,
-                'reason' => $isVerified ? 'Verified current student.' : 'Current student verification pending.',
+                'reason' => $reason,
                 'graduation_year' => $student?->expected_graduation_year,
                 'latest_graduation_year' => $latestYear,
             ];
@@ -148,10 +225,12 @@ class MentorshipEligibilityService
                 ];
             }
 
-            $gradYear = $alumni->graduation_year ?? $alumni->batch?->graduation_year;
+            // Use official associated batch graduation year as primary cohort reference,
+            // with a safe fallback to individual graduation year.
+            $gradYear = $alumni->batch?->graduation_year ?? $alumni->graduation_year;
 
-            // Latest completed graduation cohort -> Mentee
-            if ($latestYear && $gradYear === $latestYear) {
+            // Latest completed graduation cohort -> Mentee (find a mentor)
+            if ($latestYear && $gradYear && $gradYear >= $latestYear) {
                 return [
                     'can_find_mentor' => true,
                     'can_apply_as_mentor' => false,
@@ -159,7 +238,7 @@ class MentorshipEligibilityService
                     'role_type' => 'newest_alumni',
                     'override_applied' => false,
                     'override_type' => null,
-                    'reason' => "Member of the latest completed graduation cohort ({$latestYear}).",
+                    'reason' => "Member of the latest completed graduation cohort ({$gradYear}).",
                     'graduation_year' => $gradYear,
                     'latest_graduation_year' => $latestYear,
                 ];
@@ -219,6 +298,9 @@ class MentorshipEligibilityService
 
         $menteeEligibility = $this->getUserEligibility($mentee);
         if (! $menteeEligibility['can_find_mentor']) {
+            if ($menteeEligibility['role_type'] === 'student') {
+                return ['allowed' => false, 'reason' => 'Your student account is pending verification. Only verified current students may request mentorship.'];
+            }
             return ['allowed' => false, 'reason' => 'Only verified current students and newest cohort graduates are eligible to request mentorship.'];
         }
 

@@ -29,7 +29,7 @@ class MentorshipSetting extends Model
     {
         return static::firstOrCreate([], [
             'cohort_mode' => self::MODE_MANUAL,
-            'latest_graduation_year' => 2024,
+            'latest_graduation_year' => 2025,
             'mentorship_enabled' => true,
             'max_active_requests_per_mentee' => 3,
         ]);

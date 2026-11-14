@@ -92,7 +92,7 @@ class MentorshipController extends Controller
         }
 
         // Categories filter (multi-select supported)
-        $selectedCategories = (array) $request->input('categories', []);
+        $selectedCategories = array_values(array_filter((array) $request->input('categories', [])));
         if (! empty($selectedCategories)) {
             $query->whereHas('categories', function ($q) use ($selectedCategories) {
                 $q->whereIn('mentorship_categories.id', $selectedCategories)
@@ -129,15 +129,25 @@ class MentorshipController extends Controller
         $mentors = $query->latest('approved_at')->paginate(12)->withQueryString();
 
         // Compatibility fallback: if MentorProfile is empty (e.g. legacy test environment),
-        // check legacy alumni mentorship records so older regression tests pass smoothly
-        $legacyMentors = collect();
-        if ($mentors->isEmpty() && ! $request->has('categories')) {
+        // check legacy alumni mentorship records so older regression tests pass smoothly.
+        // Always provide a LengthAwarePaginator instance to ensure consistent data types.
+        $legacyMentors = Alumni::query()->whereRaw('1 = 0')->paginate(12)->withQueryString();
+        if ($mentors->isEmpty() && empty($selectedCategories)) {
             $legacyQuery = Alumni::query()->where('mentorship', true)->whereNotNull('user_id')->with('batch');
             if ($user) {
                 $legacyQuery->where('user_id', '!=', $user->id);
             }
             if ($search) {
                 $legacyQuery->where('full_name', Alumni::likeOperator(), "%{$search}%");
+            }
+            if ($batchId = $request->input('batch_id')) {
+                $legacyQuery->where('batch_id', $batchId);
+            }
+            if ($company = trim((string) $request->input('company'))) {
+                $legacyQuery->where('company', Alumni::likeOperator(), "%{$company}%");
+            }
+            if ($gradYear = $request->input('graduation_year')) {
+                $legacyQuery->where('graduation_year', $gradYear);
             }
             $legacyMentors = $legacyQuery->orderBy('full_name')->paginate(12)->withQueryString();
         }
@@ -251,6 +261,8 @@ class MentorshipController extends Controller
     public function mentorDashboard()
     {
         $user = Auth::user();
+        abort_if($user->isStudent() && ! $user->isAlumni(), 403, 'Students are not eligible for the Mentor Dashboard.');
+
         $profile = $user->mentorProfile;
 
         if (! $profile) {
@@ -409,12 +421,22 @@ class MentorshipController extends Controller
             abort(404);
         }
 
-        abort_if($mentorUser->id === $mentee->id, 422, 'You cannot request mentorship from yourself.');
+        if ($mentorUser->id === $mentee->id) {
+            $reason = 'You cannot request mentorship from yourself.';
+            if ($request->expectsJson() || $request->isXmlHttpRequest()) {
+                return response()->json(['message' => $reason, 'error' => $reason], 422);
+            }
+            return back()->with('error', $reason)->withInput();
+        }
 
         // Verify eligibility and capacity
         $check = $this->eligibilityService->canRequestMentorship($mentee, $mentorProfile);
         if (! $check['allowed']) {
-            abort(422, $check['reason']);
+            $reason = $check['reason'];
+            if ($request->expectsJson() || $request->isXmlHttpRequest()) {
+                return response()->json(['message' => $reason, 'error' => $reason], 422);
+            }
+            return back()->with('error', $reason)->withInput();
         }
 
         $validated = $request->validated();
