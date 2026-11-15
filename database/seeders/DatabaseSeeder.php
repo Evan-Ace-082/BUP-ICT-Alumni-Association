@@ -20,14 +20,24 @@ class DatabaseSeeder extends Seeder
             MentorshipCategorySeeder::class,
         ]);
 
-        // Development-only test account. Not created in environments
+        // Development-only test Super Admin account. Not created in environments
         // where APP_ENV is production. firstOrCreate keeps this safe to
         // re-run (php artisan db:seed) without a duplicate-email error.
         if (! app()->environment('production')) {
-            User::firstOrCreate(
-                ['email' => 'admin@example.test'],
-                ['name' => 'Development Admin', 'password' => bcrypt('password')]
+            $superAdmin = User::firstOrCreate(
+                ['email' => 'adminexample.test@gmail.com'],
+                ['name' => 'Super Admin', 'password' => bcrypt('adminpassword')]
             );
+
+            $superAdminRole = \App\Models\Role::where('slug', 'super-admin')->first();
+            $adminRole = \App\Models\Role::where('slug', 'admin')->first();
+
+            if ($superAdminRole && ! $superAdmin->hasRole('super-admin')) {
+                $superAdmin->roles()->syncWithoutDetaching([$superAdminRole->id]);
+            }
+            if ($adminRole && ! $superAdmin->hasRole('admin')) {
+                $superAdmin->roles()->syncWithoutDetaching([$adminRole->id]);
+            }
 
             $batch = \App\Models\Batch::first();
             if ($batch) {

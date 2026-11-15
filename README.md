@@ -99,7 +99,7 @@ php artisan db:seed
 This seeds:
 - The four roles: Super Admin, Admin, Batch Representative, Alumni
 - Batch 01 through Batch 08 (structural records only — no personal alumni data)
-- One development test user (`admin@example.test`), skipped automatically in production
+- One development test user (`adminexample.test@gmail.com`), skipped automatically in production
 
 ## Running the application
 
